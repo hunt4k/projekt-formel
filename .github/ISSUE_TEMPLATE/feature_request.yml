@@ -1,0 +1,14 @@
+name: ✨ Idee / Verbesserung
+description: Vorschlag für eine neue Phase, Regel, Vorlage oder einen Agenten.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: vorschlag
+    attributes:
+      label: Vorschlag
+    validations:
+      required: true
+  - type: textarea
+    id: warum
+    attributes:
+      label: Welches Problem löst das?

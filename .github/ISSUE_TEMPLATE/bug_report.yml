@@ -1,0 +1,23 @@
+name: 🐛 Fehler melden
+description: Die Formel hat sich anders verhalten als beschrieben.
+labels: [bug]
+body:
+  - type: textarea
+    id: was
+    attributes:
+      label: Was ist passiert?
+      description: Welche Phase, was hast du erwartet, was kam stattdessen?
+    validations:
+      required: true
+  - type: textarea
+    id: idee
+    attributes:
+      label: Projektidee / Prompt
+      description: Mit welcher Idee hast du die Formel gestartet?
+  - type: dropdown
+    id: umgebung
+    attributes:
+      label: Umgebung
+      options: [Claude Code, Claude Desktop (Cowork), Claude.ai, API / Agent SDK, Andere]
+    validations:
+      required: true

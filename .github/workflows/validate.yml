@@ -1,0 +1,28 @@
+name: Validate skill
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check SKILL.md frontmatter
+        run: |
+          f=skills/projekt-formel/SKILL.md
+          head -1 "$f" | grep -qx -- '---' || { echo "::error file=$f::missing frontmatter"; exit 1; }
+          grep -qE '^name: *"?projekt-formel"?$' "$f" || { echo "::error file=$f::name missing"; exit 1; }
+          grep -qE '^description: .+' "$f" || { echo "::error file=$f::description missing"; exit 1; }
+      - name: Check referenced files exist
+        run: |
+          cd skills/projekt-formel
+          missing=0
+          for ref in $(grep -ohE '(references|assets)/[A-Za-z0-9_./-]+\.md' SKILL.md references/*.md | sort -u); do
+            [ -f "$ref" ] || { echo "::error::missing $ref"; missing=1; }
+          done
+          exit $missing
+      - name: Validate JSON manifests
+        run: |
+          for j in .claude-plugin/*.json; do python3 -m json.tool "$j" > /dev/null || exit 1; done

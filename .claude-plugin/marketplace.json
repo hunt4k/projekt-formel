@@ -1,0 +1,17 @@
+{
+  "name": "projekt-formel",
+  "owner": { "name": "hunt4k", "url": "https://github.com/hunt4k" },
+  "metadata": {
+    "description": "Projekt-Formel — Idee rein, übergabefertiges Claude-Code-Projekt raus."
+  },
+  "plugins": [
+    {
+      "name": "projekt-formel",
+      "source": "./",
+      "description": "Fährt jede Projektidee in festen Phasen ab und endet mit einem übergabefertigen ZIP für Claude Code.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": ["planning", "scaffolding", "subagents"]
+    }
+  ]
+}

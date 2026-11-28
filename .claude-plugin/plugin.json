@@ -1,0 +1,10 @@
+{
+  "name": "projekt-formel",
+  "version": "1.0.0",
+  "description": "Die universelle Projekt-Formel: von der Idee in festen Phasen zum übergabefertigen Claude-Code-Projekt (ZIP mit CLAUDE.md, Brief, Master Prompt, Wissensbasis, Subagenten-Team und Startskript).",
+  "author": { "name": "hunt4k", "url": "https://github.com/hunt4k" },
+  "homepage": "https://github.com/hunt4k/projekt-formel",
+  "repository": "https://github.com/hunt4k/projekt-formel",
+  "license": "MIT",
+  "keywords": ["skill", "project-planning", "scaffolding", "subagents", "claude-code", "master-prompt", "knowledge-base"]
+}
